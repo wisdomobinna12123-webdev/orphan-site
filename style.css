@@ -1,6 +1,6 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,sans-serif;color:#222;line-height:1.6}
+body{font-family:Arial,Helvetica,sans-serif;color:#222;line-height:1.6;overflow-x:hidden}
 img{max-width:100%;display:block;background:#f3e2d3}
 a{text-decoration:none;color:inherit}
 .container{width:90%;max-width:1200px;margin:auto}
@@ -9,7 +9,8 @@ a{text-decoration:none;color:inherit}
 h2{font-size:38px;line-height:1.2;margin-bottom:16px}
 .tag{font-weight:bold;letter-spacing:1.5px;color:#ffd1a8;font-size:14px}
 .orange{color:#ea580c}
-.btn{display:inline-block;padding:13px 26px;border-radius:30px;font-weight:bold;border:none;cursor:pointer}
+.btn{display:inline-block;padding:13px 26px;border-radius:30px;font-weight:bold;border:none;cursor:pointer;transition:.3s}
+.btn:hover{transform:translateY(-2px)}
 .btn-primary{background:#ea580c;color:#fff}
 .btn-white{background:#fff;color:#222;margin-left:10px}
 .btn-dark{background:#111;color:#fff}
@@ -22,7 +23,7 @@ h2{font-size:38px;line-height:1.2;margin-bottom:16px}
 .menu-btn{display:none;background:none;border:none;font-size:26px;cursor:pointer}
 
 .hero{position:relative;height:90vh;min-height:560px;margin-top:68px;overflow:hidden}
-.hero>img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero>img{width:100%;height:100%;object-fit:cover}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(40,18,5,.72),rgba(40,18,5,.25));color:#fff;display:flex;align-items:center}
 .hero h1{font-size:62px;line-height:1.05;margin:14px 0}
 .hero-text{max-width:570px;font-size:18px;margin-bottom:28px}
@@ -39,7 +40,8 @@ h2{font-size:38px;line-height:1.2;margin-bottom:16px}
 .programs{background:#fffaf5}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
 .card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 25px rgba(0,0,0,.08)}
-.card img{height:215px;width:100%;object-fit:cover}
+.card img{height:215px;width:100%;object-fit:cover;transition:.5s}
+.card:hover img{transform:scale(1.05)}
 .card div{padding:24px}
 .card p{color:#666}
 
@@ -48,13 +50,34 @@ h2{font-size:38px;line-height:1.2;margin-bottom:16px}
 
 .donate{background:#ea580c;color:#fff;padding:80px 0}
 .amounts{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:30px 0 20px}
-.amounts button{padding:13px 26px;border-radius:30px;border:none;background:rgba(255,255,255,.22);color:#fff;cursor:pointer;font-weight:bold;font-size:16px}
+.amounts button{padding:13px 26px;border-radius:30px;border:none;background:rgba(255,255,255,.22);color:#fff;cursor:pointer;font-weight:bold;font-size:16px;transition:.3s}
 .amounts button.active{background:#fff;color:#ea580c}
 .gift-aid{margin-top:16px;font-size:14px;opacity:.92}
 
-footer{padding:45px 20px;text-align:center;color:#555;background:#fff}
+footer{padding:45px 20px;text-align:center;color:#555}
 footer .small{margin-top:16px;font-size:13px;color:#888}
 
+/* SCROLL ANIMATIONS */
+.reveal,.reveal-left,.reveal-right,.reveal-zoom{opacity:0;transition:opacity .8s ease,transform .8s ease;will-change:opacity,transform}
+.reveal{transform:translateY(45px)}
+.reveal-left{transform:translateX(-55px)}
+.reveal-right{transform:translateX(55px)}
+.reveal-zoom{transform:scale(.92)}
+.reveal.show,.reveal-left.show,.reveal-right.show,.reveal-zoom.show{opacity:1;transform:none}
+.cards .card:nth-child(2),.gallery img:nth-child(2){transition-delay:.12s}
+.cards .card:nth-child(3),.gallery img:nth-child(3){transition-delay:.24s}
+.gallery img:nth-child(4){transition-delay:.36s}
+
+.hero .tag,.hero h1,.hero-text,.hero .btn{animation:fadeUp .9s ease both}
+.hero h1{animation-delay:.15s}
+.hero-text{animation-delay:.3s}
+.hero .btn{animation-delay:.45s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:none}}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal,.reveal-left,.reveal-right,.reveal-zoom{opacity:1;transform:none}
+}
 @media(max-width:768px){
   .nav-links{display:none;position:absolute;top:68px;left:0;width:100%;background:#fff;flex-direction:column;padding:20px 5%;box-shadow:0 10px 20px rgba(0,0,0,.08)}
   .nav-links.show{display:flex}
