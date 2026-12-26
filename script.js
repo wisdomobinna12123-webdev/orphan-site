@@ -1,13 +1,10 @@
 const menuBtn = document.getElementById('menuBtn');
 const navLinks = document.getElementById('navLinks');
 
-menuBtn.addEventListener('click', () => {
-  navLinks.classList.toggle('show');
-});
-
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => navLinks.classList.remove('show'));
-});
+menuBtn.addEventListener('click', () => navLinks.classList.toggle('show'));
+navLinks.querySelectorAll('a').forEach(link =>
+  link.addEventListener('click', () => navLinks.classList.remove('show'))
+);
 
 const amountButtons = document.querySelectorAll('#amounts button');
 amountButtons.forEach(button => {
@@ -22,7 +19,6 @@ document.getElementById('donateBtn').addEventListener('click', () => {
   alert(`Thank you so much for donating ${amount} to Hope Haven.`);
 });
 
-// Image fallback if Unsplash fails to load
 document.querySelectorAll('img').forEach(img => {
   img.addEventListener('error', () => {
     if (!img.dataset.fallback) {
@@ -31,3 +27,16 @@ document.querySelectorAll('img').forEach(img => {
     }
   });
 });
+
+// Scroll animations
+const animatedItems = document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-zoom');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+animatedItems.forEach(item => observer.observe(item));
